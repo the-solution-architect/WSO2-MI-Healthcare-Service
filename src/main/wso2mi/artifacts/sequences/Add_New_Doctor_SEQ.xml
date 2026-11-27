@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Add_New_Doctor_SEQ" onError="Error_Handling_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<property name="uri.var.add_new_doctor_url"
+              expression="fn:concat('http://localhost:9090/', $ctx:hospital_name, '/categories/admin/doctor/newdoctor')"
+              scope="default" type="STRING"/>
+
+    <log level="custom">
+        <property name="CallingBackend" expression="$ctx:uri.var.add_new_doctor_url"/>
+    </log>
+
+    <call>
+        <endpoint>
+            <http method="post" uri-template="{+uri.var.add_new_doctor_url}"/>
+        </endpoint>
+    </call>
+</sequence>

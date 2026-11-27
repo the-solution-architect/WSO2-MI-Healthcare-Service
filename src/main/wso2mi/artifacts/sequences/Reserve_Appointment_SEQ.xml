@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Reserve_Appointment_SEQ" onError="Error_Handling_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<property name="uri.var.reserve_appointment_url"
+              expression="fn:concat('http://localhost:9090/', $ctx:hospital_name, '/categories/',$ctx:department_type, '/reserve')"
+              scope="default" type="STRING"/>
+
+    <log level="custom">
+        <property name="CallingBackend" expression="$ctx:uri.var.reserve_appointment_url"/>
+    </log>
+
+    <call>
+        <endpoint>
+            <http method="post" uri-template="{+uri.var.reserve_appointment_url}"/>
+        </endpoint>
+    </call>
+</sequence>

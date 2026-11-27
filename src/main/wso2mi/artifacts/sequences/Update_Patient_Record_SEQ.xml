@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Update_Patient_Record_SEQ" onError="Error_Handling_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<property name="uri.var.update_patient_record_url"
+              expression="fn:concat('http://localhost:9090/', $ctx:hospital_name, '/categories/patient/updaterecord')"
+              scope="default" type="STRING"/>
+
+    <log level="custom">
+        <property name="CallingBackend" expression="$ctx:uri.var.update_patient_record_url"/>
+    </log>
+
+    <call>
+        <endpoint>
+            <http method="post" uri-template="{+uri.var.update_patient_record_url}"/>
+        </endpoint>
+    </call>
+</sequence>

@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Error_Handling_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<!-- 1. Log both Synapse errors and backend HTTP errors -->
+    <log level="custom">
+        <property name="ERROR_CODE" expression="$ctx:ERROR_CODE"/>
+        <property name="ERROR_MESSAGE" expression="$ctx:ERROR_MESSAGE"/>
+        <property name="BACKEND_PAYLOAD" expression="$ctx:BACKEND_ERROR_PAYLOAD"/>
+    </log>
+
+    <!-- 2. Validate ERROR_CODE (both 6-digit Synapse codes and 3-digit HTTP codes) -->
+    <switch source="$ctx:ERROR_CODE">
+        <!-- Backend returned an HTTP 4xx or 5xx status code -> Preserve the backend's HTTP_SC -->
+        <case regex="^[45][0-9]{2}$">
+            <property name="HTTP_SC" expression="$ctx:ERROR_CODE" scope="axis2"/>
+            <property name="CUSTOM_ERROR_DESC" value="Upstream HTTP Error"/>
+        </case>
+
+        <!-- Connection Timeout / Read Timeout -> 504 Gateway Timeout -->
+        <case regex="^(101504|101505|101508)$">
+            <property name="HTTP_SC" value="504" scope="axis2"/>
+            <property name="CUSTOM_ERROR_DESC" value="Gateway Timeout: Upstream server timed out"/>
+        </case>
+
+        <!-- Connection Refused / Failed / Closed -> 502 Bad Gateway -->
+        <case regex="^(101503|101500|101501|101506|101507)$">
+            <property name="HTTP_SC" value="502" scope="axis2"/>
+            <property name="CUSTOM_ERROR_DESC" value="Bad Gateway: Unable to connect to upstream server"/>
+        </case>
+
+        <!-- Endpoint Suspended -> 503 Service Unavailable -->
+        <case regex="^(303001|303002|101509)$">
+            <property name="HTTP_SC" value="503" scope="axis2"/>
+            <property name="CUSTOM_ERROR_DESC" value="Service Unavailable: Backend service is temporarily down"/>
+        </case>
+
+        <!-- Payload / Validation Error -> 400 Bad Request -->
+        <case regex="^(400000|401000|403000)$">
+            <property name="HTTP_SC" value="400" scope="axis2"/>
+            <property name="CUSTOM_ERROR_DESC" value="Bad Request: Invalid payload format or schema"/>
+        </case>
+
+        <!-- Fallback -> 500 Internal Server Error -->
+        <default>
+            <property name="HTTP_SC" value="500" scope="axis2"/>
+            <property name="CUSTOM_ERROR_DESC" value="Internal Server Error: Mediation failure"/>
+        </default>
+    </switch>
+
+    <!-- 3. Build a unified JSON error response -->
+    <payloadFactory media-type="json">
+        <format>
+            {
+                "status": "error",
+                "errorCode": "$1",
+                "description": "$2",
+                "detail": "$3"
+            }
+        </format>
+        <args>
+            <arg expression="$ctx:ERROR_CODE"/>
+            <arg expression="$ctx:CUSTOM_ERROR_DESC"/>
+            <arg expression="$ctx:ERROR_MESSAGE"/>
+        </args>
+    </payloadFactory>
+
+    <!-- 4. Ensure Content-Type is JSON and return to client -->
+    <property name="messageType" value="application/json" scope="axis2"/>
+    <respond/>
+
+
+</sequence>

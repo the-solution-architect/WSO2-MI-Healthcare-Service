@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Check_Channelling_Fee_SEQ" onError="Error_Handling_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<property name="uri.var.check_channelling_fee_url"
+              expression="fn:concat('http://localhost:9090/', $ctx:hospital_name, '/categories/appointments/', $ctx:patient_appointmentNumber, '/fee')"
+              scope="default" type="STRING"/>
+
+    <log level="custom">
+        <property name="CallingBackend" expression="$ctx:uri.var.check_channelling_fee_url"/>
+    </log>
+
+    <call>
+        <endpoint>
+            <http method="get" uri-template="{+uri.var.check_channelling_fee_url}"/>
+        </endpoint>
+    </call>
+</sequence>

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Get_Patient_Record_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<property name="uri.var.get_patient_record_url"
+              expression="fn:concat('http://localhost:9090/', $ctx:hospital_name, '/categories/patient/', $ctx:patient_ssn_no, '/getrecord')"
+              scope="default" type="STRING"/>
+
+    <log level="custom">
+        <property name="CallingBackend" expression="$ctx:uri.var.get_patient_record_url"/>
+    </log>
+
+    <call>
+        <endpoint>
+            <http method="get" uri-template="{+uri.var.get_patient_record_url}"/>
+        </endpoint>
+    </call>
+</sequence>

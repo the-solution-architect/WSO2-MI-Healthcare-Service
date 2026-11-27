@@ -1,0 +1,14 @@
+openapi: 3.0.1
+info:
+  title: Healthcare-Service
+  description: API Definition of Healthcare-Service
+  version: 1.0.0
+servers:
+- url: http://localhost:8290/healthcare-service
+- url: https://localhost:8253/healthcare-service
+paths:
+  /:
+    get:
+      responses:
+        default:
+          description: Default response

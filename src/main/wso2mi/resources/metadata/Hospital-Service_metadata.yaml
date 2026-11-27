@@ -1,0 +1,10 @@
+---
+key: "Hospital-Service-1.0.0"
+name : "Hospital-Service"
+displayName : "Hospital-Service"
+description: "Hospital-Service"
+version: "1.0.0"
+serviceUrl: "https://{MI_HOST}:{MI_PORT}/hospital-service"
+definitionType: "OAS3"
+securityType: "BASIC"
+mutualSSLEnabled: false

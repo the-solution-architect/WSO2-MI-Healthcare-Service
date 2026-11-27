@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Check_Discount_Eligibility_SEQ" onError="Error_Handling_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+<property name="uri.var.check_discount_eligibility_url"
+              expression="fn:concat('http://localhost:9090/', $ctx:hospital_name, '/categories/patient/appointment/', $ctx:patient_appointmentNumber, '/discount')"
+              scope="default" type="STRING"/>
+
+    <log level="custom">
+        <property name="CallingBackend" expression="$ctx:uri.var.check_discount_eligibility_url"/>
+    </log>
+
+    <call>
+        <endpoint>
+            <http method="get" uri-template="{+uri.var.check_discount_eligibility_url}"/>
+        </endpoint>
+    </call>
+</sequence>

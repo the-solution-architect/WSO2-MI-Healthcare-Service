@@ -1,0 +1,84 @@
+openapi: 3.0.1
+info:
+  title: Hospital-Service
+  description: API Definition of Hospital-Service
+  version: 1.0.0
+servers:
+  - url: http://localhost:8290/hospital-service
+  - url: https://localhost:8253/hospital-service
+paths:
+  /reserve-appointment:
+    post:
+      requestBody:
+        description: Sample Payload
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payload:
+                  type: object
+          application/xml:
+            schema:
+              type: object
+              xml:
+                name: payload
+        required: false
+      responses:
+        default:
+          description: Default response
+  /get-patient-record:
+    get:
+      responses:
+        default:
+          description: Default response
+  /check-channelling-fee:
+    get:
+      responses:
+        default:
+          description: Default response
+  /update-patient-record:
+    post:
+      requestBody:
+        description: Sample Payload
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payload:
+                  type: object
+          application/xml:
+            schema:
+              type: object
+              xml:
+                name: payload
+        required: false
+      responses:
+        default:
+          description: Default response
+  "/check-discount ":
+    get:
+      responses:
+        default:
+          description: Default response
+  /add-new-doctor:
+    post:
+      requestBody:
+        description: Sample Payload
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                payload:
+                  type: object
+          application/xml:
+            schema:
+              type: object
+              xml:
+                name: payload
+        required: false
+      responses:
+        default:
+          description: Default response

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<sequence name="Common_Headers_SEQ" trace="disable" xmlns="http://ws.apache.org/ns/synapse">
+ <property name="hospital_name" expression="$trp:hospital_name" scope="default" type="STRING"/>
+    <property name="department_type" expression="$trp:department_type" scope="default" type="STRING"/>
+    <property name="patient_ssn_no" expression="$trp:patient_ssn_no" scope="default" type="STRING"/>
+    <property name="patient_appointmentNumber" expression="$trp:appointmentNumber" scope="default" type="STRING"/>
+
+    
+    <!-- Set standard JSON content type -->
+    <property name="messageType" value="application/json" scope="axis2"/>
+    <property name="ContentType" value="application/json" scope="axis2"/>
+
+
+</sequence>
+

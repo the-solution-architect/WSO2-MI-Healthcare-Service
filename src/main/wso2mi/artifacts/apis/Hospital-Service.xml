@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<api context="/hospital-service" name="Hospital-Service" xmlns="http://ws.apache.org/ns/synapse">
+    <resource methods="POST" uri-template="/reserve-appointment">
+        <inSequence>
+            <log level="full">
+                <property name="Flow" value="------Reserve Appointment-------"/>
+            </log>
+            <sequence key="Common_Headers_SEQ"/>
+            <sequence key="Reserve_Appointment_SEQ"/>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="Error_Handling_SEQ"/>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/get-patient-record">
+        <inSequence>
+            <log level="full">
+                <property name="Flow" value="------Get Patient Record-------"/>
+            </log>
+            <sequence key="Common_Headers_SEQ"/>
+            <sequence key="Get_Patient_Record_SEQ"/>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="Error_Handling_SEQ"/>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/check-channelling-fee">
+        <inSequence>
+            <log level="full">
+                <property name="Flow" value="------Check Channelling Fee-------"/>
+            </log>
+            <sequence key="Common_Headers_SEQ"/>
+            <sequence key="Check_Channelling_Fee_SEQ"/>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="Error_Handling_SEQ"/>
+        </faultSequence>
+    </resource>
+    <resource methods="POST" uri-template="/update-patient-record">
+        <inSequence>
+            <log level="full">
+                <property name="Flow" value="------Update Patient Record-------"/>
+            </log>
+            <sequence key="Common_Headers_SEQ"/>
+            <sequence key="Update_Patient_Record_SEQ"/>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="Error_Handling_SEQ"/>
+        </faultSequence>
+    </resource>
+    <resource methods="GET" uri-template="/check-discount ">
+        <inSequence>
+            <log level="full">
+                <property name="Flow" value="------Check Discount Eligibility-------"/>
+            </log>
+            <sequence key="Common_Headers_SEQ"/>
+            <sequence key="Check_Discount_Eligibility_SEQ"/>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="Error_Handling_SEQ"/>
+        </faultSequence>
+    </resource>
+    <resource methods="POST" uri-template="/add-new-doctor">
+        <inSequence>
+            <log level="full">
+                <property name="Flow" value="------Add New Doctor-------"/>
+            </log>
+            <sequence key="Common_Headers_SEQ"/>
+            <sequence key="Get_Patient_Record_SEQ"/>
+            <respond/>
+        </inSequence>
+        <faultSequence>
+            <sequence key="Error_Handling_SEQ"/>
+        </faultSequence>
+    </resource>
+</api>
